@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>love_system.exe</title>
+
+<style>
+
+body{
+margin:0;
+font-family:monospace;
+background:#0d1117;
+color:#58a6ff;
+text-align:center;
+}
+
+/* TERMINAL */
+
+#terminal{
+padding:40px;
+font-size:20px;
+min-height:300px;
+}
+
+/* GALERIA */
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:40px;
+}
+
+.photo{
+text-align:center;
+}
+
+.gallery img{
+width:220px;
+height:220px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.5);
+transition:.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.1);
+}
+
+.photo p{
+color:white;
+margin-top:10px;
+}
+
+/* PROPOSAL */
+
+#proposal{
+display:none;
+padding:40px;
+}
+
+#ring{
+font-size:90px;
+animation:spin 4s linear infinite;
+}
+
+@keyframes spin{
+from{transform:rotate(0)}
+to{transform:rotate(360deg)}
+}
+
+#question{
+font-size:35px;
+color:white;
+margin-top:20px;
+}
+
+button{
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* HEARTS */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:25px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:0}
+50%{opacity:1}
+100%{transform:translateY(-100vh);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="terminal"></div>
+
+<div id="memories" style="display:none">
+
+<h2 style="color:white">Nuestros recuerdos ❤️</h2>
+
+<div class="gallery">
+
+<div class="photo">
+<img src="1.jpeg">
+<p>Tan bien que nos vemos juntos</p>
+</div>
+
+<div class="photo">
+<img src="2.jpeg">
+<p>Que tu sonrisa siempre complementa la mia</p>
+</div>
+
+<div class="photo">
+<img src="3.jpeg">
+<p>No hay otro lugar en el que qiuera estar si no es contigo</p>
+</div>
+
+</div>
+
+<button onclick="mostrarPropuesta()">Continuar...</button>
+
+</div>
+
+<div id="proposal">
+
+<div id="ring">💍</div>
+
+<div id="question">
+
+> Ejecutando comando final...<br><br>
+
+sudo marry_me<br><br>
+
+¿Quieres casarte conmigo?
+
+</div>
+
+<button onclick="celebrar()">Sí, acepto ❤️</button>
+
+</div>
+
+<script>
+
+const code=[
+
+"$ git init love",
+
+"Repositorio creado...",
+
+"$ loading memories...",
+
+"Recuerdo cargado ✔",
+
+"Analizando compatibilidad...",
+
+"Resultado: 100%",
+
+"$ compiling future_together()",
+
+"Proceso completado.",
+
+"Mostrando recuerdos..."
+
+]
+
+let i=0
+
+function typeLine(){
+
+if(i<code.length){
+
+let line=document.createElement("div")
+line.textContent=code[i]
+
+document.getElementById("terminal").appendChild(line)
+
+i++
+
+setTimeout(typeLine,900)
+
+}else{
+
+document.getElementById("memories").style.display="block"
+
+}
+
+}
+
+typeLine()
+
+function mostrarPropuesta(){
+
+document.getElementById("proposal").style.display="block"
+
+corazones()
+
+}
+
+function corazones(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div")
+
+heart.className="heart"
+
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{heart.remove()},6000)
+
+},300)
+
+}
+
+function celebrar(){
+
+alert("Prometo amarte para siempre 💍❤️")
+
+}
+
+</script>
+
+</body>
+</html>
